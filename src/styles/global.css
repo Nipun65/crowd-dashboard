@@ -52,8 +52,8 @@ ul { list-style: none; margin: 0; padding: 0; }
 .shell--collapsed .sidebar__top img, .shell--collapsed .nav-item span { display: none; }
 
 .topbar { display: flex; align-items: center; gap: 20px; height: 64px; padding: 0 12px; background: #fff; }
-.topbar__title { font-size: 18px; font-weight: 500; padding-right: 24px; border-right: 1px solid var(--border); }
-.site { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #1e1e1f33; border-radius: 8px; font-size: 16px; white-space: nowrap; }
+.topbar_title { font-size: 18px; font-weight: 500; padding-right: 24px; border-right: 1px solid var(--border); }
+.site { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 1px solid #1e1e1f33; border-radius: 8px; font-size: 16px; white-space: nowrap; cursor: pointer; }
 .sample { font-size: 12px; font-weight: 500; color: #7a4d00; background: #fdf0d2; border-radius: 99px; padding: 2px 10px; white-space: nowrap; }
 .lang { margin-left: auto; display: flex; align-items: center; height: 48px; padding: 0 8px; border: 1px solid var(--border); border-radius: 36px; }
 .lang b, .lang span { display: grid; place-items: center; width: 32px; height: 32px; font-weight: 300; }

@@ -34,3 +34,36 @@ export const api = {
     return map.mapEntries(raw, page, pageSize);
   },
 };
+
+const STORAGE_KEY = 'data-source'; // 'mock' | 'real'
+let sourceVersion = 0;
+const listeners = new Set<() => void>();
+
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved === 'mock') env.useMock = true;
+  if (saved === 'real') env.useMock = false;
+} catch {
+}
+
+export function setDataSource(source: 'mock' | 'real') {
+  const useMock = source === 'mock';
+  if (env.useMock === useMock) return;
+  env.useMock = useMock;
+  try {
+    localStorage.setItem(STORAGE_KEY, source);
+  } catch {
+    /* ignore */
+  }
+  sourceVersion++;
+  listeners.forEach((l) => l()); // tells every subscriber to refetch
+}
+
+export const getDataSource = (): 'mock' | 'real' => (env.useMock ? 'mock' : 'real');
+export const getDataSourceVersion = () => sourceVersion;
+export const subscribeDataSource = (l: () => void) => {
+  listeners.add(l);
+  return () => {
+    listeners.delete(l);
+  };
+};
